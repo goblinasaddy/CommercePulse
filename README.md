@@ -141,3 +141,27 @@ M3 adds a real-time event streaming pipeline on top of Apache Kafka 3.9.0 (KRaft
 - **Known Limitations & Future Improvements:**
   - Delivery across Kafka and MinIO is **at-least-once**; downstream Silver/Gold layers (planned for later milestones) will perform cross-batch `event_id` deduplication and schema flattening.
   - Local development runs a single-broker KRaft cluster (`replication_factor=1`); production deployment should increase broker count and replication factor to `3`.
+
+## M4: PySpark & Silver Delta Lakehouse (Local MinIO + GCP Dataproc Ready)
+
+M4 transforms raw historical and streaming Bronze Parquet into ACID-compliant Delta Lake Silver tables with automated data quality checks, quarantine, incremental file tracking, and a GCP Dataproc Serverless deployment architecture.
+
+- **Architecture & Details:** [docs/m4_architecture.md](docs/m4_architecture.md) (see also `docs/m4_spark_infrastructure.md`, `docs/m4_bronze_ingestion.md`, `docs/m4_silver_transformations.md`, `docs/m4_delta_lake.md`, `docs/m4_data_quality.md`, `docs/m4_incremental_processing.md`, `docs/m4_silver_data_model.md`, `docs/m4_gcp_deployment.md`).
+- **1. Start Stack (PostgreSQL, MinIO, Kafka, Spark 3.5.4 + Delta Lake 3.3.0):**
+  ```bash
+  docker compose -f docker/docker-compose.yml up -d --build --wait
+  ```
+- **2. Run Incremental Bronze → Silver Delta Pipeline:**
+  ```bash
+  docker exec commercepulse-spark /opt/spark/bin/spark-submit /opt/commercepulse/src/spark/run_silver_pipeline.py --mode incremental
+  ```
+- **3. Run Controlled Backfill:**
+  ```bash
+  docker exec commercepulse-spark /opt/spark/bin/spark-submit /opt/commercepulse/src/spark/run_silver_pipeline.py --mode backfill --partition 2018-01
+  ```
+- **4. GCP Deployment (Terraform + Dataproc Serverless Runtime 2.2):**
+  See `infra/gcp/terraform/`, `scripts/gcp_submit_silver.sh`, and `docs/m4_gcp_deployment.md` (`STORAGE_BACKEND=gcp`, `GCS_BRONZE_BUCKET`, `GCS_SILVER_BUCKET`).
+- **5. Run Complete Test Suite:**
+  ```powershell
+  $env:NO_PROXY="localhost,127.0.0.1"; python -m pytest -v
+  ```

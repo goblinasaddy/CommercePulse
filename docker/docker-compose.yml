@@ -73,6 +73,42 @@ services:
 
     restart: unless-stopped
 
+  spark:
+    build:
+      context: ./spark
+      dockerfile: Dockerfile
+    image: commercepulse-spark:3.5.4
+    container_name: commercepulse-spark
+
+    environment:
+      PYTHONPATH: /opt/commercepulse
+      HOME: /tmp
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minio_admin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minio_password}
+      MINIO_BUCKET: ${MINIO_BUCKET:-commercepulse-bronze}
+      SPARK_MASTER: ${SPARK_MASTER:-local[*]}
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-2g}
+      SPARK_SHUFFLE_PARTITIONS: ${SPARK_SHUFFLE_PARTITIONS:-8}
+
+    volumes:
+      - ..:/opt/commercepulse
+
+    depends_on:
+      - minio
+
+    mem_limit: 4g
+
+    entrypoint: ["/bin/bash", "-c", "sleep infinity"]
+
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/spark/bin/spark-submit --version >/dev/null 2>&1"]
+      interval: 20s
+      timeout: 10s
+      retries: 3
+
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   minio_data:

@@ -1,0 +1,243 @@
+{
+  "storage_backend": "local",
+  "bronze_base_uri": "s3a://commercepulse-bronze",
+  "silver_base_uri": "s3a://commercepulse-bronze",
+  "mode": "incremental",
+  "duration_seconds": 109.66,
+  "batch": [
+    {
+      "run_id": "9ca76e57687143fe9adaadef5a06f539",
+      "dataset_name": "batch.customers",
+      "mode": "incremental",
+      "files_discovered": 1,
+      "files_processed": 1,
+      "records_read": 99441,
+      "records_written": 99441,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/customers",
+      "error_message": null
+    },
+    {
+      "run_id": "0cff15c4cda04d99a97b0cd4656ff16f",
+      "dataset_name": "batch.orders",
+      "mode": "incremental",
+      "files_discovered": 632,
+      "files_processed": 632,
+      "records_read": 99441,
+      "records_written": 99441,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/orders",
+      "error_message": null
+    },
+    {
+      "run_id": "1dc730aacf374e4b8cb834cf77f754c1",
+      "dataset_name": "batch.order_items",
+      "mode": "incremental",
+      "files_discovered": 614,
+      "files_processed": 614,
+      "records_read": 112650,
+      "records_written": 112650,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/order_items",
+      "error_message": null
+    },
+    {
+      "run_id": "eab90aca817943808ef69d8eac9c8531",
+      "dataset_name": "batch.order_payments",
+      "mode": "incremental",
+      "files_discovered": 631,
+      "files_processed": 631,
+      "records_read": 103886,
+      "records_written": 103886,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/order_payments",
+      "error_message": null
+    },
+    {
+      "run_id": "47f3df7bbf04470593d54f4297d0b40f",
+      "dataset_name": "batch.order_reviews",
+      "mode": "incremental",
+      "files_discovered": 632,
+      "files_processed": 632,
+      "records_read": 99224,
+      "records_written": 99224,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/order_reviews",
+      "error_message": null
+    },
+    {
+      "run_id": "b5aeda253696484aaf8d55e19e757848",
+      "dataset_name": "batch.products",
+      "mode": "incremental",
+      "files_discovered": 1,
+      "files_processed": 1,
+      "records_read": 32951,
+      "records_written": 32951,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/products",
+      "error_message": null
+    },
+    {
+      "run_id": "591eb714284a4affaa1e6273e4a3eb23",
+      "dataset_name": "batch.sellers",
+      "mode": "incremental",
+      "files_discovered": 1,
+      "files_processed": 1,
+      "records_read": 3095,
+      "records_written": 3095,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/sellers",
+      "error_message": null
+    },
+    {
+      "run_id": "e17b1d87f74b43cfb100381d18d86c39",
+      "dataset_name": "batch.geolocation",
+      "mode": "incremental",
+      "files_discovered": 1,
+      "files_processed": 1,
+      "records_read": 19015,
+      "records_written": 19015,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/geolocation",
+      "error_message": null
+    },
+    {
+      "run_id": "a1669c654d2f414f958d1bce9486418a",
+      "dataset_name": "batch.product_categories",
+      "mode": "incremental",
+      "files_discovered": 1,
+      "files_processed": 1,
+      "records_read": 73,
+      "records_written": 71,
+      "records_rejected": 2,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/product_categories",
+      "error_message": null
+    }
+  ],
+  "streaming": [
+    {
+      "run_id": "34085d1c181f466f999baa4a7fda0ad1",
+      "dataset_name": "streaming.orders",
+      "mode": "incremental",
+      "files_discovered": 23,
+      "files_processed": 23,
+      "records_read": 212,
+      "records_written": 23,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/streaming/orders",
+      "error_message": null
+    },
+    {
+      "run_id": "accc90198e1843a8897d10747a80829c",
+      "dataset_name": "streaming.payments",
+      "mode": "incremental",
+      "files_discovered": 13,
+      "files_processed": 13,
+      "records_read": 106,
+      "records_written": 14,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/streaming/payments",
+      "error_message": null
+    },
+    {
+      "run_id": "67f0318101634cfeb24b5f55cf3738e5",
+      "dataset_name": "streaming.inventory",
+      "mode": "incremental",
+      "files_discovered": 9,
+      "files_processed": 9,
+      "records_read": 86,
+      "records_written": 12,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/streaming/inventory",
+      "error_message": null
+    },
+    {
+      "run_id": "cb437d53b7f84204a96d30a66396deee",
+      "dataset_name": "streaming.customer_events",
+      "mode": "incremental",
+      "files_discovered": 34,
+      "files_processed": 34,
+      "records_read": 528,
+      "records_written": 51,
+      "records_rejected": 0,
+      "status": "SUCCESS",
+      "target_path": "s3a://commercepulse-bronze/silver/streaming/customer_events",
+      "error_message": null
+    }
+  ],
+  "integrated_counts": {
+    "orders_enriched": 99441,
+    "order_items_enriched": 112650,
+    "unified_streaming_events": 100
+  },
+  "relationship_audits": [
+    {
+      "relationship": "orders_to_customers",
+      "child_table": "orders",
+      "parent_table": "customers",
+      "child_rows": 99441,
+      "unmatched_rows": 0,
+      "duplicate_parent_keys": 0
+    },
+    {
+      "relationship": "order_items_to_orders",
+      "child_table": "order_items",
+      "parent_table": "orders",
+      "child_rows": 112650,
+      "unmatched_rows": 0,
+      "duplicate_parent_keys": 0
+    },
+    {
+      "relationship": "order_items_to_products",
+      "child_table": "order_items",
+      "parent_table": "products",
+      "child_rows": 112650,
+      "unmatched_rows": 0,
+      "duplicate_parent_keys": 0
+    },
+    {
+      "relationship": "order_items_to_sellers",
+      "child_table": "order_items",
+      "parent_table": "sellers",
+      "child_rows": 112650,
+      "unmatched_rows": 0,
+      "duplicate_parent_keys": 0
+    },
+    {
+      "relationship": "order_payments_to_orders",
+      "child_table": "order_payments",
+      "parent_table": "orders",
+      "child_rows": 103886,
+      "unmatched_rows": 0,
+      "duplicate_parent_keys": 0
+    },
+    {
+      "relationship": "order_reviews_to_orders",
+      "child_table": "order_reviews",
+      "parent_table": "orders",
+      "child_rows": 99224,
+      "unmatched_rows": 0,
+      "duplicate_parent_keys": 0
+    },
+    {
+      "relationship": "products_to_categories",
+      "child_table": "products",
+      "parent_table": "product_categories",
+      "child_rows": 32951,
+      "unmatched_rows": 13,
+      "duplicate_parent_keys": 0
+    }
+  ]
+}
