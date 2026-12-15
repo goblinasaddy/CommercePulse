@@ -6,3 +6,5 @@ tzdata>=2024.1
 boto3>=1.35.0
 pyarrow>=18.0.0
 pytest>=8.0.0
+pydantic>=2.10.0
+confluent-kafka>=2.6.0

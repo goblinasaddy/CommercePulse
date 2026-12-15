@@ -107,5 +107,37 @@ M2 incrementally extracts Olist data from PostgreSQL into Snappy-compressed, dat
   ```
 - **Run automated tests:**
   ```bash
-  pytest -v
+  python -m pytest -v
   ```
+
+## M3: Real-Time Streaming Pipeline (Simulator → Kafka → MinIO Bronze + DLQ)
+
+M3 adds a real-time event streaming pipeline on top of Apache Kafka 3.9.0 (KRaft mode) and MinIO (`commercepulse-bronze`), while keeping M1 and M2 intact.
+
+- **Architecture & Details:** [docs/m3_architecture.md](docs/m3_architecture.md) (see also `docs/m3_kafka_infrastructure.md`, `docs/m3_event_design.md`, `docs/m3_event_simulator.md`, `docs/m3_kafka_producer.md`, `docs/m3_kafka_consumer.md`, `docs/m3_minio_streaming.md`, `docs/m3_dead_letter_queue.md`, `docs/m3_end_to_end.md`).
+- **1. Start Infrastructure (PostgreSQL, MinIO, Kafka KRaft):**
+  ```bash
+  docker compose -f docker/docker-compose.yml up -d --wait
+  ```
+- **2. Create Kafka Topics Idempotently:**
+  ```bash
+  python -m src.streaming.topics
+  ```
+- **3. Start the Streaming Consumer Pipeline (Kafka → MinIO Bronze Parquet + DLQ):**
+  ```bash
+  python -m src.streaming.run_streaming_pipeline --ensure-topics
+  ```
+- **4. Start the Event Simulator + Kafka Producer (in a separate terminal):**
+  ```bash
+  python -m src.streaming.run_producer --duration 15 --rate 20 --seed 42 --no-console
+  ```
+- **Inspect Kafka Topics & DLQ Messages:**
+  ```bash
+  docker exec commercepulse-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --describe
+  docker exec commercepulse-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic commerce.dlq --from-beginning --max-messages 10
+  ```
+- **Inspect MinIO Bronze Streaming Data:**
+  Browse `http://localhost:9101` (MinIO Console) under `commercepulse-bronze/bronze/streaming/<domain>/year=YYYY/month=MM/day=DD/hour=HH/` or use `MinIOClient.list_keys("bronze/streaming/")`.
+- **Known Limitations & Future Improvements:**
+  - Delivery across Kafka and MinIO is **at-least-once**; downstream Silver/Gold layers (planned for later milestones) will perform cross-batch `event_id` deduplication and schema flattening.
+  - Local development runs a single-broker KRaft cluster (`replication_factor=1`); production deployment should increase broker count and replication factor to `3`.

@@ -142,19 +142,24 @@ class BatchPipelineConfig:
     log_level: str = "INFO"
 
 
-def load_batch_configs(
-    env_file: Path | None = None,
-) -> tuple[DatabaseConfig, MinIOConfig, BatchPipelineConfig]:
-    """Load PostgreSQL, MinIO, and M2 batch pipeline settings from environment variables."""
-    db_config, pipeline_config = load_configs(env_file=env_file)
-
-    minio_config = MinIOConfig(
+def load_minio_config(env_file: Path | None = None) -> MinIOConfig:
+    """Load MinIO S3-compatible object storage settings from environment variables."""
+    load_dotenv(dotenv_path=env_file or (PROJECT_ROOT / ".env"), override=False)
+    return MinIOConfig(
         endpoint=_require_env("MINIO_ENDPOINT"),
         access_key=_require_env("MINIO_ACCESS_KEY"),
         secret_key=_require_env("MINIO_SECRET_KEY"),
         bucket=os.getenv("MINIO_BUCKET", "commercepulse-bronze").strip() or "commercepulse-bronze",
         region=os.getenv("MINIO_REGION", "us-east-1").strip() or "us-east-1",
     )
+
+
+def load_batch_configs(
+    env_file: Path | None = None,
+) -> tuple[DatabaseConfig, MinIOConfig, BatchPipelineConfig]:
+    """Load PostgreSQL, MinIO, and M2 batch pipeline settings from environment variables."""
+    db_config, pipeline_config = load_configs(env_file=env_file)
+    minio_config = load_minio_config(env_file=env_file)
 
     lookback_days = int(os.getenv("PIPELINE_LOOKBACK_DAYS", "7").strip())
     max_retries = int(os.getenv("PIPELINE_MAX_RETRIES", "3").strip())
